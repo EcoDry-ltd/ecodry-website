@@ -204,6 +204,8 @@ app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 
+app.set("trust proxy", 1);
+
 app.use(session({
   name: "ecodry.sid",
   secret: process.env.SESSION_SECRET,
